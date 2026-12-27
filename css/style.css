@@ -1,0 +1,73 @@
+body {
+  background-color: #eef2f6;
+  margin: 0;
+}
+
+.main-container {
+  font-family: "Roboto";
+}
+
+.wiki-search-header {
+  background-color: #ffffff;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #d5cdcd;
+  padding-top: 30px;
+  padding-right: 20px;
+  padding-bottom: 30px;
+  padding-left: 20px;
+  margin-bottom: 40px;
+}
+
+.wiki-logo {
+  margin-bottom: 30px;
+  width: 150px;
+}
+
+.search-input {
+  background-color: #cfd6de;
+  color: #202124;
+  min-width: 280px;
+  font-size: 18px;
+  border: 1px solid #d5cdcd;
+  border-radius: 20px;
+  padding: 10px 16px;
+}
+
+.search-input:hover {
+  border-color: #9aa0a6;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #8ab4f8;
+}
+
+.content-column {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.search-results {
+  width: 100%;
+  padding-left: 20px;
+}
+
+.result-item {
+  margin-bottom: 20px;
+}
+
+.result-title {
+  font-size: 22px;
+}
+
+.link-description {
+  color: #444444;
+  font-size: 15px;
+}
+
+.result-url {
+  color: #006621;
+  text-decoration: none;
+}
