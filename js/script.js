@@ -46,34 +46,33 @@ function displayResults(searchResults) {
   }
 }
 
-function searchWikipedia(event) {
-  if (event.key === "Enter") {
-    let searchInput = searchInputEl.value;
+async function searchWikipedia(event) {
+  try {
+    if (event.key === "Enter") {
+      let searchInput = searchInputEl.value;
 
-    if (searchInput === "") {
-      return;
+      if (searchInput === "") {
+        return;
+      }
+
+      spinnerEl.classList.remove("d-none");
+      searchResultsEl.textContent = "";
+
+      let url = "https://apis.ccbp.in/wiki-search?search=" + searchInput;
+      let options = {
+        method: "GET",
+      };
+
+      const responseObj = await fetch(url, options);
+      const data = await responseObj.json(); // converts response to javascript Object and returns a promise
+      const { search_results } = data;
+      displayResults(search_results);
     }
-
-    spinnerEl.classList.remove("d-none");
-    searchResultsEl.textContent = "";
-
-    let url = "https://apis.ccbp.in/wiki-search?search=" + searchInput;
-    let options = {
-      method: "GET",
-    };
-
-    fetch(url, options)
-      .then(function (response) {
-        return response.json(); // converts response to javascript Object
-      })
-      .then(function (jsonData) {
-        let { search_results } = jsonData;
-        displayResults(search_results);
-      })
-      .catch(function (error) {
-        spinnerEl.classList.add("d-none");
-        console.error("Error fetching Wikipedia results:", error);
-      });
+  } catch (error) {
+    console.error("Error fetching Wikipedia results:", error);
+    searchResultsEl.textContent = error;
+  } finally {
+    spinnerEl.classList.add("d-none");
   }
 }
 
